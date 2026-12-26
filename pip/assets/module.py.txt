@@ -1,0 +1,27 @@
+import argparse
+import os
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--current", default="", help="UUIDv8 of the current step")
+    parser.add_argument("--prev", default="", help="UUIDv8 of the previous step")
+    parser.add_argument("--cachedir", default="", help="Absolute path of the directory that contains the UUIDv8 directories")
+    args = parser.parse_args()
+    stdout = b""
+    stderr = b""
+    code = ""
+    if args.prev != "":
+        previous_dir = os.path.join(args.cachedir, args.prev)
+        with open(os.path.join(previous_dir, "stdout"), "rb") as f:
+            stdout = f.read()
+        with open(os.path.join(previous_dir, "stderr"), "rb") as f:
+            stderr = f.read()
+        with open(os.path.join(previous_dir, "code"), encoding="utf-8") as f:
+            code = f.read()
+    sys.exit(run(os.path.join(args.cachedir, args.current), stdout, stderr, code))
+
+
+def run(current_dir, stdout, stderr, code):
+    return 0

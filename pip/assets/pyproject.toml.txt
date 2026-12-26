@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "<command>"
+version = "0.0.0"
+
+[project.scripts]
+<command> = "<module>:main"
+
+[tool.setuptools]
+py-modules = ["<module>"]

@@ -1,0 +1,67 @@
+use std::env;
+use std::fs;
+use std::path::Path;
+use std::process;
+
+fn main() {
+    let mut current = String::new();
+    let mut previous = String::new();
+    let mut cache_dir = String::new();
+    let mut args = env::args().skip(1);
+    while let Some(flag) = args.next() {
+        let value = match flag.as_str() {
+            "--current" => &mut current,
+            "--prev" => &mut previous,
+            "--cachedir" => &mut cache_dir,
+            _ => {
+                eprintln!("unknown flag: {flag}");
+                process::exit(2);
+            }
+        };
+        match args.next() {
+            Some(v) => *value = v,
+            None => {
+                eprintln!("flag needs an argument: {flag}");
+                process::exit(2);
+            }
+        }
+    }
+    let mut stdout = Vec::new();
+    let mut stderr = Vec::new();
+    let mut code = String::new();
+    if !previous.is_empty() {
+        let previous_dir = Path::new(&cache_dir).join(&previous);
+        stdout = read_file(&previous_dir.join("stdout"));
+        stderr = read_file(&previous_dir.join("stderr"));
+        code = String::from_utf8_lossy(&read_file(&previous_dir.join("code"))).into_owned();
+    }
+    process::exit(run(&Path::new(&cache_dir).join(&current), &stdout, &stderr, &code));
+}
+
+fn read_file(path: &Path) -> Vec<u8> {
+    match fs::read(path) {
+        Ok(content) => content,
+        Err(err) => {
+            eprintln!("{}: {err}", path.display());
+            process::exit(1);
+        }
+    }
+}
+
+fn run(_current_dir: &Path, _stdout: &[u8], _stderr: &[u8], _code: &str) -> i32 {
+    0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_run() {
+        let current_dir = env::temp_dir().join(format!("fiisa-test-{}", process::id()));
+        fs::create_dir(&current_dir).unwrap();
+        let code = run(&current_dir, &[], &[], "");
+        fs::remove_dir_all(&current_dir).unwrap();
+        assert_eq!(code, 0);
+    }
+}

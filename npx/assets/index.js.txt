@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseArgs } = require("node:util");
+
+function main() {
+  const { values } = parseArgs({
+    options: {
+      current: { type: "string", default: "" },
+      prev: { type: "string", default: "" },
+      cachedir: { type: "string", default: "" },
+    },
+  });
+  let stdout = Buffer.alloc(0);
+  let stderr = Buffer.alloc(0);
+  let code = "";
+  if (values.prev !== "") {
+    const previousDir = path.join(values.cachedir, values.prev);
+    stdout = fs.readFileSync(path.join(previousDir, "stdout"));
+    stderr = fs.readFileSync(path.join(previousDir, "stderr"));
+    code = fs.readFileSync(path.join(previousDir, "code"), "utf8");
+  }
+  process.exitCode = run(path.join(values.cachedir, values.current), stdout, stderr, code);
+}
+
+function run(currentDir, stdout, stderr, code) {
+  return 0;
+}
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = { run };

@@ -1,0 +1,7 @@
+{
+  "name": "<command>",
+  "version": "0.0.0",
+  "bin": {
+    "<command>": "index.js"
+  }
+}

@@ -1,0 +1,47 @@
+# Build output
+/fiisa-subcommand
+/fiisa-subcommand.exe
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test and tool output
+*.test
+*.out
+*.prof
+*.pprof
+coverage.*
+go.work
+go.work.sum
+
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Logs and temp files
+*.log
+*.tmp
+tmp/

@@ -1,0 +1,37 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+func main() {
+	current := flag.String("current", "", "UUIDv8 of the current step")
+	previous := flag.String("prev", "", "UUIDv8 of the previous step")
+	cacheDir := flag.String("cachedir", "", "Absolute path of the directory that contains the UUIDv8 directories")
+	flag.Parse()
+	var stdout, stderr []byte
+	code := ""
+	if *previous != "" {
+		previousDir := filepath.Join(*cacheDir, *previous)
+		stdout = readFile(filepath.Join(previousDir, "stdout"))
+		stderr = readFile(filepath.Join(previousDir, "stderr"))
+		code = string(readFile(filepath.Join(previousDir, "code")))
+	}
+	os.Exit(run(filepath.Join(*cacheDir, *current), stdout, stderr, code))
+}
+
+func readFile(path string) []byte {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	return content
+}
+
+func run(currentDir string, stdout, stderr []byte, code string) int {
+	return 0
+}

@@ -1,0 +1,15 @@
+const assert = require("node:assert");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+const { run } = require("./index.js");
+
+test("run", () => {
+  const currentDir = fs.mkdtempSync(path.join(os.tmpdir(), "fiisa-"));
+  try {
+    assert.strictEqual(run(currentDir, Buffer.alloc(0), Buffer.alloc(0), ""), 0);
+  } finally {
+    fs.rmSync(currentDir, { recursive: true, force: true });
+  }
+});

@@ -1,0 +1,10 @@
+import tempfile
+import unittest
+
+import <module>
+
+
+class RunTest(unittest.TestCase):
+    def test_run(self):
+        with tempfile.TemporaryDirectory() as current_dir:
+            self.assertEqual(<module>.run(current_dir, b"", b"", ""), 0)
