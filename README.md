@@ -10,10 +10,8 @@
 
 ### Installation
 
-Run in the repository directory.
-
 ```
-go install ./cmd/fiisa-subcommand
+go install github.com/dannyexmakina/fiisa-subcommand/cmd/fiisa-subcommand@latest
 ```
 
 ### Usage
@@ -202,10 +200,8 @@ steps:
 
 ### インストール
 
-リポジトリのディレクトリで実行する。
-
 ```
-go install ./cmd/fiisa-subcommand
+go install github.com/dannyexmakina/fiisa-subcommand/cmd/fiisa-subcommand@latest
 ```
 
 ### Usage

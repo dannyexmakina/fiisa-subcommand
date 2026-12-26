@@ -3,7 +3,7 @@ module github.com/dannyexmakina/fiisa-subcommand
 go 1.26.0
 
 require (
-	github.com/dannyexmakina/fiisa-core v0.0.0
+	github.com/dannyexmakina/fiisa-core v0.1.0
 	github.com/spf13/cobra v1.10.2
 )
 
@@ -16,5 +16,3 @@ require (
 	go.yaml.in/yaml/v4 v4.0.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 )
-
-replace github.com/dannyexmakina/fiisa-core => ../fiisa-core
