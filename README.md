@@ -10,6 +10,32 @@
 
 ### Installation
 
+#### Homebrew (macOS / Linux)
+
+```
+brew tap dannyexmakina/tap
+brew install fiisa-subcommand
+```
+
+#### Binary (Linux, etc.)
+
+```
+curl -LO https://github.com/dannyexmakina/fiisa-subcommand/releases/download/v0.1.0/fiisa-subcommand_0.1.0_linux_amd64.tar.gz
+tar xzf fiisa-subcommand_0.1.0_linux_amd64.tar.gz
+install -m 0755 fiisa-subcommand ~/.local/bin/
+```
+
+For `arm64` or other platforms, see the Releases page.
+
+#### Binary (Windows / PowerShell)
+
+```
+Invoke-WebRequest -Uri "https://github.com/dannyexmakina/fiisa-subcommand/releases/download/v0.1.0/fiisa-subcommand_0.1.0_windows_amd64.zip" -OutFile fiisa-subcommand.zip
+Expand-Archive fiisa-subcommand.zip -DestinationPath $env:USERPROFILE\bin
+```
+
+#### Go
+
 ```
 go install github.com/dannyexmakina/fiisa-subcommand/cmd/fiisa-subcommand@latest
 ```
@@ -199,6 +225,32 @@ steps:
 `fiisa-subcommand` は、fiisa のサブコマンドの scaffold を生成するコマンドラインツール。
 
 ### インストール
+
+#### Homebrew (macOS / Linux)
+
+```
+brew tap dannyexmakina/tap
+brew install fiisa-subcommand
+```
+
+#### バイナリ (Linux など)
+
+```
+curl -LO https://github.com/dannyexmakina/fiisa-subcommand/releases/download/v0.1.0/fiisa-subcommand_0.1.0_linux_amd64.tar.gz
+tar xzf fiisa-subcommand_0.1.0_linux_amd64.tar.gz
+install -m 0755 fiisa-subcommand ~/.local/bin/
+```
+
+`arm64` やその他のプラットフォームは Releases ページを参照。
+
+#### バイナリ (Windows / PowerShell)
+
+```
+Invoke-WebRequest -Uri "https://github.com/dannyexmakina/fiisa-subcommand/releases/download/v0.1.0/fiisa-subcommand_0.1.0_windows_amd64.zip" -OutFile fiisa-subcommand.zip
+Expand-Archive fiisa-subcommand.zip -DestinationPath $env:USERPROFILE\bin
+```
+
+#### Go
 
 ```
 go install github.com/dannyexmakina/fiisa-subcommand/cmd/fiisa-subcommand@latest
